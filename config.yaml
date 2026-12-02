@@ -11,11 +11,42 @@
 # inline comments at "fews_webservice_settings" and "auth_config" below.
 version: v0 #optional (defaults to "v0")
 
-general:
-  verification_period:
-    dimension: forecast_reference_time #optional (defaults to "forecast_reference_time")
-    start: "2024-01-01T00:00:00Z"
-    end: "2024-12-31T00:00:00Z"
+# pipelines.yaml
+# pipeline.yaml
+# datasources.yaml
+# preprocessors.yaml
+# scores.yaml
+# datasinks.yaml
+
+
+runs:
+  - pipeline_id: barry
+    verification_period:
+      dimension: forecast_reference_time #optional (defaults to "forecast_reference_time")
+      start: "2024-01-01T00:00:00Z"
+      end: "2024-12-31T00:00:00Z"
+    lead_times_id: joost
+
+pipeline:
+  pipeline_id: barry
+  
+  input_datasets:
+    - dataset_id: observed
+    - dataset_id: simulated_hindcast
+    - dataset_id: simulated_forecast
+  preprocessing:
+    - preprocessor_id: preproc_a
+      input_dataset_id: discharge
+      output_dataset_id: discharged_processed
+    - preprocessor_id: preprocess_b
+      input_dataset_id: discharged_processed
+  scores:
+    - score_id: crps
+      verification_pair_id: discharge_hindcast
+    - score_id: crps
+      verification_pair_id: discharge_forecast
+  datasinks:
+
   verification_pairs:
     - id: discharge_hindcast
       observations_source_id: observed
@@ -29,9 +60,8 @@ general:
       observations_source_id: observed
       simulations_source_id: simulated_gridded
       variable: precipitation
-  lead_times: #optional
-    unit: D
-    values: [1, 2, 3, 4, 5, 6]
+
+
   cache: #optional
     path: "./.cache/veriflow_zarr_cache"
     group: "cache" #optional
@@ -48,7 +78,6 @@ datasources:
   # 1. FewsWebserviceConfig (import_adapter: fewswebservice)
   - import_adapter: fewswebservice
     source_id: observed
-    data_type: observed_historical
     spatial_type: point #optional (defaults to "point")
     # fews_webservice_settings is intentionally omitted: it is populated from the
     # FEWSWEBSERVICE_URL (required) / FEWSWEBSERVICE_USERNAME / FEWSWEBSERVICE_PASSWORD /
@@ -115,7 +144,8 @@ datasources:
     stations: null #optional (only relevant for point data; unused here since spatial_type is "gridded")
 
   # 5. CsvConfig (import_adapter: csv)
-  - import_adapter: csv
+  - sink_id: thresholds_csv
+    import_adapter: csv
     source_id: thresholds
     data_type: threshold
     spatial_type: point #optional (defaults to "point")
@@ -132,6 +162,8 @@ datasources:
 scores:
   # 1. CrpsForEnsembleConfig (score_adapter: crps_for_ensemble)
   - score_adapter: crps_for_ensemble
+    score_id: crps
+    lead_times_id: joost
     reduce_dims: #optional
       - forecast_reference_time
     crs: "EPSG:4326" #optional

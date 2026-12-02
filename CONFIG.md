@@ -59,12 +59,22 @@ validated both against `schemas/v0/config.schema.json` and against the actual `C
   them. Decide before v1.0.0 whether to register them in the schema or remove/defer the unused
   code.
 
-## Proposed changes 
-1. Rename `source_id` to `dataset_id`. 
-2. Move `verification_pairs` away from `general`, move to ... in `scores` config section.
+## Open questions
+- How to name `data_type` and `spatial_type`. Perhaps move spatial type to data type?
+
+## Decisions
+- Add `*_id` to primary pipeline elements.
+- Rename `datasource` and `datasink` to `data_source` and `data_sink`.
+- Rename `source_id` to `dataset_id` and `datasources` to `input_datasets`.
+- Rename `id` in `verification_pair` to `verification_pair_id`
+- Move `verification_pairs` to separate section in config `verification_pairs`
+- For fetching datasources, we add a `time_selector` field to `BaseDatasourceConfig` (note pay attention to thresholds). Field has options: `Literal["all", "required"]`, with option to extend to `time_step` functionality from FEWS / `pandas` (`v1.1`)
+
+## Follow up actions
+- Plan another session for names/conventions/descriptions/docs.
+- Start PR for big refactor using `ids`. Start with adding 3 example config.yaml for foreseen use-cases. 
 
 ## Reviewer notes (Copilot)
-
 Based on reading `src/veriflow/configuration/**`, `src/veriflow/cache/config.py` and the generated
 `schemas/v0/config.schema.json` (cross-checked by diffing schema property keys against those with a
 `description`). Line numbers are current as of this review and will drift as the code changes.
