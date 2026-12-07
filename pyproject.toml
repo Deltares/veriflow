@@ -124,7 +124,7 @@ dev = [
     "mypy>=1.20.2",
     "myst-parser>=5.0.0",
     "nbsphinx>=0.9.8",
-    "pandas-stubs==3.1.0.261029",
+    "pandas-stubs==3.1.2.261202",
     "pandoc>=2.4",
     "pre-commit>=4.5.1",
     "pydata-sphinx-theme>=0.16.1",
@@ -137,7 +137,7 @@ dev = [
     "sphinx-design>=0.7.0",
     "sphinx-gallery>=0.20.0",
     "sphinxcontrib-mermaid>=1.0.0",
-    "types-pyyaml==6.0.12.20261103",
+    "types-pyyaml==6.0.12.20261122",
     "types-requests==2.33.0.20261030",
 ]
 
